@@ -5,6 +5,11 @@
 > This document is the deliverable of `PROMPT.md` §16 ("Planning deliverables"). It is written after
 > inspecting this machine and probing the actual sources. No application code has been written yet.
 > Section 26 lists the decisions that need your sign-off before implementation starts.
+>
+> **Update 2026-12-23 (owner decisions):** implementation approved (no deploy yet); the optional
+> AI provider slot should prefer an **OpenCode free-tier model** via the local `opencode` CLI as the
+> alternative to Ollama (still out of the MVP). Implementation tracked on branch `feat/mvp`;
+> exact MVP spec in `docs/mvp-spec.md`.
 
 ---
 
@@ -165,7 +170,7 @@ flowchart LR
 | Validation | Pydantic v2 (2.14.4 verified) | `NormalizedRecord`, `PublicCompanyPayload`, `SourcePolicy` models; validation at extraction and again at export. |
 | Matching | RapidFuzz 4.0.1 (verified) | Deterministic normalization first; `token_sort_ratio` with a 90 threshold + Guatemala evidence requirement; reviewable `company_match_confidence`. |
 | NLP | **Rule-based v1**: Spanish-Guatemala topic lexicon (incl. *bono 14, aguinaldo, IGSS, prestaciones, liquidación, horas extras, jefaturas, acoso laboral…*), per-topic sentiment via polarity lexicon + negation/intensifier handling, record-type rules | No transformers/torch: the machine has 4 GiB free RAM and no GPU; a Spanish sentiment model would add ~1–2 GB of deps and slower inference for marginal gain on 1–3 sentence reviews. Measured rule-based pass over 10k records ≈ seconds. |
-| Optional LLM | Ollama, quantized 4-bit small multilingual model (`qwen3:4b-instruct` or `llama3.2:3b`), offline batch only | P1. Generated summary is schema-constrained, evidence-bound, and marked as AI-assisted. Pipeline has a `NullLLM` provider and must pass all tests without it. |
+| Optional LLM | **Preferred: OpenCode free-tier model via the local `opencode` CLI** (no GPU/RAM cost, already installed); Ollama as fallback (`qwen3:4b-instruct` / `llama3.2:3b`) | P1. Generated summary is schema-constrained, evidence-bound, treated as untrusted output, and marked AI-assisted. Pipeline has a `NullLLM` provider and must pass all tests without it. |
 | Search provider | Provider-agnostic `SearchProvider` protocol; **P1** = self-hosted SearXNG (JSON API, disabled engines for ones that forbid it) | MVP discovery is company-registry driven + source adapters; we do not depend on an external search API. SearXNG is optional because public instances rate-limit and upstream engines forbid programmatic access. |
 | Site | **Astro 7.5.3** + Tailwind + **Pagefind 1.6.0** (versions checked on npm 2026-12-23) | Static output, zero client JS framework, client-side search index generated post-build, sitemap + JSON-LD. |
 | Hosting | **Cloudflare Pages, Direct Upload** via `wrangler 4.177.0` (`wrangler pages deploy dist`) | Free plan verified: 20,000 files/site, 25 MiB max file, 500 builds/month, 100 most-recent deployments retained, 30-day retention for the rest. Direct upload from local = no inbound access to this machine and no build minutes. No cloud DB/API. |
@@ -416,6 +421,11 @@ Stages, each independently runnable (`wpi <stage>`), and in order via `wpi run -
 ---
 
 ## 13. Local AI feasibility and resource estimates
+
+> **Owner decision (2026-12-23):** the optional AI layer should be able to run through an **OpenCode
+> free-tier model** (`opencode run --model <free-model>`) as an alternative to Ollama, since no GPU
+> and little free RAM are available. The Ollama notes below remain as the local fallback; the
+> `NullLlm` default stays for the MVP.
 
 - **Constraint measured:** 4 GiB RAM available right now, 25 GiB swap already in use, no GPU, 4 core
   i7-1165G7. A 7–8B model would thrash swap. A 3–4B 4-bit model is the realistic ceiling, run with
