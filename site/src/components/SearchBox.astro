@@ -1,0 +1,123 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['w-full', className]} data-search-box>
+  <div data-search-fallback>
+    <label
+      for="search-fallback-input"
+      class="block text-sm font-medium text-slate-700 dark:text-slate-200"
+      >Buscar empresas, industrias o temas</label
+    >
+    <input
+      id="search-fallback-input"
+      type="search"
+      disabled
+      placeholder="El buscador se activa al generar el índice Pagefind"
+      class="mt-2 w-full cursor-not-allowed rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 opacity-70 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      aria-describedby="search-fallback-help"
+    />
+    <p id="search-fallback-help" class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      La búsqueda es local y no envía consultas a servicios externos.
+    </p>
+  </div>
+
+  <div id="pagefind-search" hidden></div>
+
+  <p
+    id="search-unavailable"
+    class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
+    role="status"
+  >
+    El buscador no está disponible en esta compilación porque el índice Pagefind aún no se ha
+    generado.
+  </p>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-search-box]');
+    if (!root) return;
+    var fallback = root.querySelector('[data-search-fallback]');
+    var mount = root.querySelector('#pagefind-search');
+    var notice = root.querySelector('#search-unavailable');
+    var started = false;
+
+    function loadCss(href) {
+      if (!document.querySelector('link[data-pagefind-ui-css]')) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.setAttribute('data-pagefind-ui-css', '');
+        document.head.appendChild(link);
+      }
+    }
+
+    function loadScript(src) {
+      return new Promise(function (resolve, reject) {
+        var existing = document.querySelector('script[data-pagefind-ui-js]');
+        if (existing && typeof window.PagefindUI === 'function') {
+          resolve();
+          return;
+        }
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        script.setAttribute('data-pagefind-ui-js', '');
+        script.onload = function () {
+          resolve();
+        };
+        script.onerror = function () {
+          reject(new Error('No se pudo cargar Pagefind UI'));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function showUnavailable() {
+      if (fallback) fallback.hidden = true;
+      if (mount) mount.hidden = true;
+      if (notice) notice.hidden = false;
+    }
+
+    function init() {
+      if (started) return;
+      started = true;
+      fetch('/pagefind/pagefind-ui.js', { method: 'HEAD', cache: 'no-store' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('missing pagefind index');
+          loadCss('/pagefind/pagefind-ui.css');
+          return loadScript('/pagefind/pagefind-ui.js');
+        })
+        .then(function () {
+          if (typeof window.PagefindUI !== 'function') {
+            throw new Error('PagefindUI unavailable');
+          }
+          if (mount) mount.hidden = false;
+          if (fallback) fallback.hidden = true;
+          new window.PagefindUI({
+            element: '#pagefind-search',
+            showSubResults: true,
+            showImages: false,
+            resetStyles: false,
+            translations: {
+              placeholder: 'Buscar empresas, temas o industrias…',
+              search_label: 'Buscar en el sitio',
+              zero_matches: 'Sin resultados para esta búsqueda',
+              clear_search: 'Limpiar búsqueda',
+              load_more: 'Cargar más resultados',
+              filters: 'Filtros',
+            },
+          });
+        })
+        .catch(function () {
+          showUnavailable();
+        });
+    }
+
+    init();
+  })();
+</script>

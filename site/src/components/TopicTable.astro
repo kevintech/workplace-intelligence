@@ -1,0 +1,79 @@
+---
+import type { PublicTopic } from '../lib/types';
+import {
+  formatSentiment,
+  sentimentBadgeClass,
+  sentimentBarClass,
+  sentimentLabel,
+  topicLabel,
+} from '../lib/labels';
+
+interface Props {
+  topics: PublicTopic[];
+}
+
+const { topics } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
+    <caption class="sr-only">
+      Temas mencionados en los registros publicados, con número de menciones y sentimiento
+      promedio
+    </caption>
+    <thead>
+      <tr class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <th scope="col" class="py-2.5 pr-4 font-semibold">Tema</th>
+        <th scope="col" class="py-2.5 pr-4 text-right font-semibold">Menciones (n)</th>
+        <th scope="col" class="py-2.5 pr-4 font-semibold">Sentimiento</th>
+        <th scope="col" class="py-2.5 font-semibold">Positivas / negativas</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+      {
+        topics.map((topic) => {
+          const pct = Math.round(
+            Math.min(1, Math.max(0, Math.abs(topic.sentiment ?? 0))) * 100,
+          );
+          return (
+            <tr>
+              <th scope="row" class="py-3 pr-4 font-medium text-slate-900 dark:text-white">
+                {topicLabel(topic.topic)}
+              </th>
+              <td class="py-3 pr-4 text-right tabular-nums text-slate-700 dark:text-slate-300">
+                {topic.n}
+              </td>
+              <td class="min-w-48 py-3 pr-4">
+                <div class="flex items-center gap-2">
+                  <div
+                    class="h-2 w-28 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+                    role="img"
+                    aria-label={`Sentimiento: ${sentimentLabel(topic.sentiment)} (${formatSentiment(topic.sentiment)})`}
+                  >
+                    <div class:list={['h-full rounded-full', sentimentBarClass(topic.sentiment)]} style={`width:${pct}%`} />
+                  </div>
+                  <span class="tabular-nums text-xs font-medium text-slate-700 dark:text-slate-300">
+                    {formatSentiment(topic.sentiment)}
+                  </span>
+                </div>
+                <span
+                  class:list={[
+                    'mt-1 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium',
+                    sentimentBadgeClass(topic.sentiment),
+                  ]}
+                >
+                  {sentimentLabel(topic.sentiment)}
+                </span>
+              </td>
+              <td class="py-3 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400">
+                <span class="text-emerald-700 dark:text-emerald-400">+{topic.positive_n}</span>
+                {' / '}
+                <span class="text-rose-700 dark:text-rose-400">−{topic.negative_n}</span>
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>

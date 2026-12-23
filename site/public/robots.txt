@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://workplace-intelligence.pages.dev/sitemap-index.xml

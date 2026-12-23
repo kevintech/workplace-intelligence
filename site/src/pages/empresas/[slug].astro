@@ -1,0 +1,401 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopicTable from '../../components/TopicTable.astro';
+import ExcerptCard from '../../components/ExcerptCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { getCompany, getCompanySlugs, getSources } from '../../lib/data';
+import {
+  COMPENSATION_TOPICS,
+  formatDate,
+  formatDateTime,
+  formatSentiment,
+  industryLabel,
+  sentimentBadgeClass,
+  sentimentLabel,
+  sourceName,
+  topicLabel,
+} from '../../lib/labels';
+
+export function getStaticPaths() {
+  return getCompanySlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const company = getCompany(slug ?? '');
+if (!company) {
+  throw new Error(`No se encontró el perfil generado para la empresa "${slug}".`);
+}
+
+const sources = getSources();
+const compensationTopics = company.topics.filter((topic) =>
+  COMPENSATION_TOPICS.has(topic.topic),
+);
+const hasRatings =
+  typeof company.ratings.n === 'number' &&
+  company.ratings.n > 0 &&
+  typeof company.ratings.mean === 'number';
+const hasThemes = company.themes.positive.length > 0 || company.themes.negative.length > 0;
+
+const site = Astro.site ?? new URL('https://workplace-intelligence.pages.dev');
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const organizationLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.display_name,
+  url: canonical,
+};
+if (company.legal_name) organizationLd.legalName = company.legal_name;
+if (company.aliases.length > 0) organizationLd.alternateName = company.aliases;
+if (company.hq_department) {
+  organizationLd.address = {
+    '@type': 'PostalAddress',
+    addressRegion: company.hq_department,
+    addressCountry: 'GT',
+  };
+}
+const jsonLd = JSON.stringify(organizationLd).replace(/</g, '\\u003c');
+
+const publishedLabel =
+  company.published_count === 1
+    ? '1 reseña publicada'
+    : `${company.published_count} reseñas publicadas`;
+const description = `Perfil laboral de ${company.display_name} en Guatemala: ${publishedLabel}, temas mencionados, fuentes citadas y extractos no verificados por la plataforma.`;
+---
+
+<Base title={company.display_name} description={description}>
+  <script type="application/ld+json" set:html={jsonLd} />
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <nav class="text-sm text-slate-500 dark:text-slate-400" aria-label="Migas de pan">
+      <a href="/" class="text-slate-500 no-underline hover:text-sky-700 hover:underline dark:text-slate-400 dark:hover:text-sky-400">Inicio</a>
+      <span aria-hidden="true"> / </span>
+      <a href="/empresas/" class="text-slate-500 no-underline hover:text-sky-700 hover:underline dark:text-slate-400 dark:hover:text-sky-400">Empresas</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page" class="text-slate-700 dark:text-slate-300">{company.display_name}</span>
+    </nav>
+
+    <header
+      class="mt-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            {company.display_name}
+          </h1>
+          {company.legal_name && (
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              Razón social: {company.legal_name}
+            </p>
+          )}
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <a
+              href={`/industrias/${company.industry}/`}
+              class="inline-flex rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-800 no-underline hover:bg-sky-100 dark:bg-sky-950 dark:text-sky-300 dark:hover:bg-sky-900"
+            >
+              {industryLabel(company.industry)}
+            </a>
+            {company.hq_department && (
+              <span class="text-slate-600 dark:text-slate-400">
+                Sede en {company.hq_department}
+              </span>
+            )}
+          </div>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-2 sm:flex-col sm:items-end">
+          <span
+            class="inline-flex rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+          >
+            {publishedLabel}
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Actualizado: {formatDate(company.updated_at)}
+          </span>
+        </div>
+      </div>
+
+      {company.aliases.length > 0 && (
+        <div class="mt-4">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            También conocida como
+          </p>
+          <ul class="mt-1.5 flex flex-wrap gap-1.5">
+            {company.aliases.map((alias) => (
+              <li class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                {alias}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <dl class="mt-6 grid gap-3 border-t border-slate-100 pt-5 text-sm dark:border-slate-800 sm:grid-cols-3">
+        <div>
+          <dt class="text-slate-500 dark:text-slate-400">Registros analizados</dt>
+          <dd class="mt-0.5 text-xl font-semibold tabular-nums text-slate-900 dark:text-white">
+            {company.record_count}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-slate-500 dark:text-slate-400">Publicaciones</dt>
+          <dd class="mt-0.5 text-xl font-semibold tabular-nums text-slate-900 dark:text-white">
+            {company.published_count}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-slate-500 dark:text-slate-400">Temas con umbral</dt>
+          <dd class="mt-0.5 text-xl font-semibold tabular-nums text-slate-900 dark:text-white">
+            {company.topics.length}
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="space-y-6 lg:col-span-2">
+        <section
+          class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6"
+          aria-labelledby="topics-title"
+        >
+          <h2 id="topics-title" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Temas mencionados
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Solo se muestran temas que alcanzan el umbral mínimo de menciones. El sentimiento va de
+            −1 (negativo) a +1 (positivo) y es una estimación automática.
+          </p>
+          <div class="mt-4">
+            {
+              company.topics.length > 0 ? (
+                <TopicTable topics={company.topics} />
+              ) : (
+                <p class="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                  Todavía no hay temas que alcancen el umbral mínimo de menciones para este perfil.
+                </p>
+              )
+            }
+          </div>
+        </section>
+
+        <section
+          class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6"
+          aria-labelledby="themes-title"
+        >
+          <h2 id="themes-title" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Temas destacados
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Temas con tendencia positiva o negativa clara según el promedio de sentimiento.
+          </p>
+          {
+            hasThemes ? (
+              <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <h3 class="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                    Tendencia positiva
+                  </h3>
+                  {company.themes.positive.length > 0 ? (
+                    <ul class="mt-2 flex flex-wrap gap-1.5">
+                      {company.themes.positive.map((topic) => (
+                        <li class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
+                          {topicLabel(topic)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                      Sin temas positivos destacados.
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-rose-800 dark:text-rose-300">
+                    Tendencia negativa
+                  </h3>
+                  {company.themes.negative.length > 0 ? (
+                    <ul class="mt-2 flex flex-wrap gap-1.5">
+                      {company.themes.negative.map((topic) => (
+                        <li class="rounded-full bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-900 dark:bg-rose-950 dark:text-rose-200">
+                          {topicLabel(topic)}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                      Sin temas negativos destacados.
+                    </p>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <p class="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                No hay temas destacados con sentimiento suficiente para este perfil.
+              </p>
+            )
+          }
+        </section>
+
+        <section
+          class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6"
+          aria-labelledby="comp-title"
+        >
+          <h2 id="comp-title" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Salario y beneficios
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Resumen de temas relacionados con compensación y prestaciones mencionados en los
+            registros publicados.
+          </p>
+          {
+            compensationTopics.length > 0 ? (
+              <ul class="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+                {compensationTopics.map((topic) => (
+                  <li class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                    <span class="font-medium text-slate-900 dark:text-white">
+                      {topicLabel(topic.topic)}
+                    </span>
+                    <span class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
+                      <span>{topic.n} mención(es)</span>
+                      <span
+                        class:list={[
+                          'rounded-full px-2 py-0.5 font-medium',
+                          sentimentBadgeClass(topic.sentiment),
+                        ]}
+                      >
+                        {formatSentiment(topic.sentiment)} · {sentimentLabel(topic.sentiment)}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-4 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                No hay menciones suficientes sobre salario, prestaciones o beneficios para este
+                perfil. No estimamos cifras salariales sin datos publicados.
+              </p>
+            )
+          }
+        </section>
+
+        <section aria-labelledby="excerpts-title">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 id="excerpts-title" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Extractos publicados
+              </h2>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                Textos cortos de fuentes citadas, limpiados de datos personales. No están
+                verificados por la plataforma.
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 space-y-4">
+            {
+              company.excerpts.length > 0 ? (
+                company.excerpts.map((excerpt) => (
+                  <ExcerptCard
+                    excerpt={excerpt}
+                    sourceName={sourceName(excerpt.source_key, sources)}
+                  />
+                ))
+              ) : (
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+                  No hay extractos publicados disponibles para esta empresa.
+                </div>
+              )
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="space-y-6">
+        <section
+          class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          aria-labelledby="sources-title"
+        >
+          <h2 id="sources-title" class="text-base font-semibold text-slate-900 dark:text-white">
+            Desglose por fuente
+          </h2>
+          {
+            company.source_breakdown.length > 0 ? (
+              <ul class="mt-3 space-y-2 text-sm">
+                {company.source_breakdown.map((item) => (
+                  <li class="flex items-center justify-between gap-3">
+                    <span class="text-slate-700 dark:text-slate-300">
+                      {sourceName(item.source_key, sources)}
+                    </span>
+                    <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      {item.count}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                Sin desglose de fuentes disponible.
+              </p>
+            )
+          }
+        </section>
+
+        {
+          hasRatings && (
+            <section
+              class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              aria-labelledby="ratings-title"
+            >
+              <h2 id="ratings-title" class="text-base font-semibold text-slate-900 dark:text-white">
+                Valoraciones
+              </h2>
+              <p class="mt-2 text-3xl font-bold tabular-nums text-slate-900 dark:text-white">
+                {typeof company.ratings.mean === 'number' ? company.ratings.mean.toFixed(2) : '—'}
+                <span class="text-base font-medium text-slate-500 dark:text-slate-400"> / 5</span>
+              </p>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Promedio de {company.ratings.n} valoración(es) normalizada(s) a escala de 5.
+              </p>
+              {company.ratings.by_source && company.ratings.by_source.length > 0 && (
+                <ul class="mt-3 space-y-1.5 border-t border-slate-100 pt-3 text-sm dark:border-slate-800">
+                  {company.ratings.by_source.map((item) => (
+                    <li class="flex items-center justify-between gap-3">
+                      <span class="text-slate-600 dark:text-slate-400">
+                        {sourceName(item.source_key, sources)} (n={item.n})
+                      </span>
+                      <span class="font-medium tabular-nums text-slate-800 dark:text-slate-200">
+                        {item.mean.toFixed(2)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                Solo se publica cuando se alcanza el umbral mínimo de valoraciones.
+              </p>
+            </section>
+          )
+        }
+
+        <section
+          class="rounded-2xl border border-slate-200 bg-slate-100/70 p-5 text-sm dark:border-slate-800 dark:bg-slate-900/60"
+        >
+          <h2 class="text-base font-semibold text-slate-900 dark:text-white">Aviso metodológico</h2>
+          <p class="mt-2 leading-relaxed text-slate-600 dark:text-slate-400">
+            Este perfil agrega registros públicos o curados con consentimiento documentado. Los
+            extractos no están verificados por la plataforma y pueden reflejar experiencias
+            individuales no representativas.
+          </p>
+          <ul class="mt-3 space-y-1 text-xs text-slate-500 dark:text-slate-400">
+            {company.methodology_version && <li>Metodología: {company.methodology_version}</li>}
+            {company.policy_version && <li>Política de datos: {company.policy_version}</li>}
+            <li>Última actualización del perfil: {formatDateTime(company.updated_at)}</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <a href="/metodologia/" class="font-medium text-sky-700 hover:underline dark:text-sky-400">Metodología</a>
+            <a href="/limitaciones/" class="font-medium text-sky-700 hover:underline dark:text-sky-400">Limitaciones</a>
+            <a href="/correcciones/" class="font-medium text-sky-700 hover:underline dark:text-sky-400">Correcciones</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>

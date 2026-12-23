@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Página no encontrada" description="La página solicitada no existe en Workplace Intelligence.">
+  <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8">
+    <p class="text-sm font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-400">
+      Error 404
+    </p>
+    <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+      Página no encontrada
+    </h1>
+    <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-400">
+      La dirección que abriste no existe o el perfil todavía no ha sido publicado. Puedes volver
+      al inicio o revisar el directorio de empresas.
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex rounded-lg bg-sky-700 px-4 py-2 text-sm font-medium text-white no-underline hover:bg-sky-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+        >Ir al inicio</a
+      >
+      <a
+        href="/empresas/"
+        class="inline-flex rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 no-underline hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+        >Ver empresas</a
+      >
+    </div>
+  </div>
+</Base>

@@ -15,3 +15,4 @@ releases/
 *.sqlite3*
 *.log
 .uv-cache/
+site/src/content/generated/

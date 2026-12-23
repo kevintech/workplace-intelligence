@@ -1,0 +1,62 @@
+---
+import type { PublicExcerpt } from '../lib/types';
+import { formatDate, recordTypeLabel } from '../lib/labels';
+
+interface Props {
+  excerpt: PublicExcerpt;
+  sourceName?: string;
+}
+
+const { excerpt, sourceName } = Astro.props;
+let host: string | null = null;
+if (excerpt.url) {
+  try {
+    host = new URL(excerpt.url).hostname;
+  } catch {
+    host = null;
+  }
+}
+---
+
+<article
+  class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+>
+  <div class="flex flex-wrap items-center gap-2">
+    <span
+      class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+      >No verificada por la plataforma</span
+    >
+    <span
+      class="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+      >{recordTypeLabel(excerpt.record_type)}</span
+    >
+  </div>
+
+  <blockquote
+    class="mt-4 border-l-4 border-slate-200 pl-4 text-[15px] leading-relaxed text-slate-800 dark:border-slate-700 dark:text-slate-200"
+  >
+    <p>“{excerpt.text}”</p>
+  </blockquote>
+
+  <div
+    class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400"
+  >
+    <span>Fuente: {sourceName || excerpt.source_key || 'No especificada'}</span>
+    <span>Publicado: {formatDate(excerpt.published_at)}</span>
+    <span>Extracto de {excerpt.word_count} palabras</span>
+    {
+      excerpt.url ? (
+        <a
+          href={excerpt.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-sky-700 hover:underline dark:text-sky-400"
+        >
+          Ver publicación original{host ? ` (${host})` : ''}
+        </a>
+      ) : (
+        <span>Enlace de origen no disponible</span>
+      )
+    }
+  </div>
+</article>
