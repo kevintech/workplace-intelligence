@@ -187,8 +187,8 @@ def test_pipeline_smoke_from_empty_db_to_export(
     assert set(result) == set(STAGES)
     manifest = result["export"]
     assert manifest["companies"] == 1
-    assert manifest["published_records"] == 3
-    assert manifest["total_records"] == 3
+    assert manifest["published_records"] == 2
+    assert manifest["total_records"] == 2
     assert manifest["build_id"]
 
     company_path = Path(settings.exports_dir) / "companies" / "banco-industrial.json"
@@ -198,16 +198,16 @@ def test_pipeline_smoke_from_empty_db_to_export(
     )
     assert payload.slug == "banco-industrial"
     assert payload.display_name == "Banco Industrial"
-    assert payload.published_count == 3
-    assert payload.record_count == 3
+    assert payload.published_count == 2
+    assert payload.record_count == 2
     assert payload.excerpts
     assert all(
         excerpt.word_count <= settings.thresholds.max_excerpt_words
         for excerpt in payload.excerpts
     )
-    topic_names = {topic.topic for topic in payload.topics}
-    assert "salario" in topic_names
-    assert "beneficios" in topic_names
+    # With two published records the per-topic threshold (min_n_topic=3) is not met, so
+    # topic aggregates are withheld rather than shown on a tiny sample.
+    assert payload.topics == []
     # Ratings are below min_n_rating=5, so no rating aggregate is published.
     assert payload.ratings == {}
 
@@ -215,7 +215,9 @@ def test_pipeline_smoke_from_empty_db_to_export(
     assert PLANTED_EMAIL not in exported_text
     assert PLANTED_PHONE not in exported_text
     assert SENSITIVE_MARKER not in exported_text
-    assert "[EMAIL]" in exported_text
+    # A record that contained PII is withheld, so no scrub placeholder may be published.
+    assert "[EMAIL]" not in exported_text
+    assert "[TELÉFONO]" not in exported_text
 
     conn = connect(settings.db_path)
     try:
@@ -227,7 +229,8 @@ def test_pipeline_smoke_from_empty_db_to_export(
                 "FROM records"
             ).fetchall()
         }
-        assert rows["smoke-001"]["processing_status"] == "published"
+        # smoke-001 carries an email + phone: scrubbed in storage, withheld from publication.
+        assert rows["smoke-001"]["processing_status"] == "validated"
         assert rows["smoke-002"]["processing_status"] == "published"
         assert rows["smoke-002"]["normalized_rating"] == 4.0
         assert rows["smoke-003"]["processing_status"] == "published"
@@ -253,15 +256,15 @@ def test_pipeline_smoke_from_empty_db_to_export(
     # Re-running the pipeline is idempotent and does not duplicate records/publications.
     second = run_pipeline(settings)
     assert second["export"]["companies"] == 1
-    assert second["export"]["published_records"] == 3
+    assert second["export"]["published_records"] == 2
     conn = connect(settings.db_path)
     try:
         assert conn.execute("SELECT COUNT(*) FROM records").fetchone()[0] == 4
         assert (
             conn.execute(
                 "SELECT COUNT(*) FROM publication_records WHERE withdrawn_at IS NULL"
-            ).fetchone()[0]
-            == 3
+                                ).fetchone()[0]
+                                == 2
         )
     finally:
         conn.close()

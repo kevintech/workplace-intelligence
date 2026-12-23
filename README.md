@@ -118,15 +118,56 @@ example `wpi import` or `wpi run` when the source is not allowed).
 
 ### Synthetic demo data warning
 
-`wpi seed-demo` writes `data/imports/demo.csv` with **three synthetic rows**, overwriting any
-existing file at that path. Every demo body is prefixed with **`[SINTÉTICO]`**, and the row
-metadata explicitly says the data is synthetic (`consent_basis`: "DATOS SINTÉTICOS DE
-DEMOSTRACIÓN: no corresponden a personas reales"; `provenance`: "seed-demo local sintético").
+`wpi seed-demo` writes `data/imports/demo.csv` with **synthetic rows** (by default 102:
+12 approved companies × 8 rows + 6 special rows; adjust with `--companies N` and
+`--per-company M`), overwriting any existing file at that path. Every demo body is prefixed with
+**`[SINTÉTICO]`**, and the row metadata explicitly says the data is synthetic (`consent_basis`:
+"DATOS SINTÉTICOS DE DEMOSTRACIÓN: no corresponden a personas reales"; `provenance`: "seed-demo
+local sintético"). The six appended rows demonstrate PII handling (email + phone, `@usuario` +
+name — scrubbed in storage and withheld from publication), quarantine of sensitive allegations,
+and exact-body dedupe.
 
 These rows are for local pipeline testing only. They are **not real reviews, not real people, and
 not real companies' data**. Because `wpi run` includes the `import` stage, demo rows written to
 `data/imports/demo.csv` will be imported by the next run. Do not publish a site generated from demo
 data as real content; remove `data/imports/demo.csv` and use a clean database for real data.
+
+## Local POC (no cloud, no credentials)
+
+> **Advertencia de datos sintéticos:** todo lo generado por este flujo es ficticio (`[SINTÉTICO]`,
+> `DATOS SINTÉTICOS DE DEMOSTRACIÓN...`). No son reseñas reales, ni personas reales, ni datos
+> reales de empresas. Sirve solo para probar el pipeline localmente; no publiques un sitio
+> generado con estos datos como contenido real.
+
+Prueba completa offline, sin Cloudflare, sin credenciales de Reddit y sin datos de Computrabajo:
+
+```bash
+./scripts/poc_local.sh
+```
+
+El script borra `data/` y `site/src/content/generated/` dentro del repositorio y luego ejecuta
+`wpi db migrate`, `wpi companies seed`, `wpi seed-demo`, `wpi import`, `wpi run`, `wpi health` y
+`wpi build`. `seed-demo` escribe las filas sintéticas en `data/imports/demo.csv`.
+
+Pasos manuales equivalentes:
+
+```bash
+rm -rf data site/src/content/generated
+uv run wpi db migrate
+uv run wpi companies seed
+uv run wpi seed-demo
+uv run wpi import
+uv run wpi run
+uv run wpi health
+uv run wpi build
+pnpm --dir site preview --host 0.0.0.0 --port 8085
+```
+
+Previsualización en la red local: <http://kevintech-omarchy.local:8085> (o
+`http://<ip-de-la-máquina>:8085`). Este flujo demuestra que todo el pipeline —importación,
+normalización, resolución de empresas, clasificación de temas y sentimiento, dedupe, validación
+con scrubbing de PII y cuarentena, métricas, exportación y build del sitio— funciona sin conexión
+a la nube ni credenciales.
 
 ### Curated CSV / JSON format
 

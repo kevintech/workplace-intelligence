@@ -11,7 +11,7 @@ Astro site. Read `PLAN.md` (architecture) and `docs/mvp-spec.md` (exact MVP spec
 - **Do not commit or push.** Leave changes uncommitted; the orchestrator reviews and commits.
 - **No live network calls in tests.** Tests must pass with the network down. Adapter tests use the
   local fixtures under `tests/fixtures/`. Never scrape a live site during development.
-- **Never scrape Computrabajo.** Its source policy is `pending`; the compliance gate must refuse it.
+- **Never scrape Computrabajo.** Its source policy is `prohibited`; the compliance gate must refuse it.
   Do not add stealth/browser bypasses or CAPTCHA solving. Browser fetchers are out of MVP.
 - **Python 3.12 + uv only.** Use the existing `.venv` (`uv sync`) and run tools with `uv run`.
   Do not `pip install` system-wide, do not use `sudo`, do not touch systemd globally.

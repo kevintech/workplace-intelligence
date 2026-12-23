@@ -212,10 +212,12 @@ def apply_validation(
 
     for row in rows:
         record_id = int(row["id"])
+        # Evaluate BEFORE scrubbing: scrubbing replaces PII with placeholders, so a
+        # post-scrub evaluation would never see the PII and would auto-approve the
+        # record, leaking "[EMAIL]"/"[TELÉFONO]"/"[USUARIO]" into published excerpts.
+        result = evaluate_record(conn, record_id)
         if _scrub_record(conn, record_id):
             stats["scrubbed"] += 1
-
-        result = evaluate_record(conn, record_id)
         if result.quarantine_reasons:
             conn.execute(
                 """

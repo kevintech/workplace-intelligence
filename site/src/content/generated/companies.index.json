@@ -1,29 +1,182 @@
 [
   {
+    "slug": "alimentos-diana",
+    "display_name": "Alimentos Diana",
+    "industry": "alimentos_bebidas",
+    "hq_department": "Guatemala",
+    "published_count": 9,
+    "topics": [
+      "ambiente_laboral",
+      "salario",
+      "beneficios",
+      "capacitacion",
+      "horas_extras"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "almacenes-la-torre",
+    "display_name": "Almacenes La Torre",
+    "industry": "retail",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "alorica-guatemala",
+    "display_name": "Alorica Guatemala",
+    "industry": "bpo_call_centers",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "aseguradora-general",
+    "display_name": "Aseguradora General",
+    "industry": "seguros",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "atento-guatemala",
+    "display_name": "Atento Guatemala",
+    "industry": "bpo_call_centers",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "bac-credomatic-guatemala",
+    "display_name": "BAC Credomatic Guatemala",
+    "industry": "banca",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "banco-agromercantil",
+    "display_name": "Banco Agromercantil de Guatemala",
+    "industry": "banca",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "bantrab",
+    "display_name": "Banco de los Trabajadores",
+    "industry": "banca",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
+    "slug": "banco-gt-continental",
+    "display_name": "Banco G&T Continental",
+    "industry": "banca",
+    "hq_department": "Guatemala",
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
+  },
+  {
     "slug": "banco-industrial",
     "display_name": "Banco Industrial",
     "industry": "banca",
     "hq_department": "Guatemala",
-    "published_count": 1,
-    "topics": [],
-    "updated_at": "2026-12-23T19:54:16Z"
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
   },
   {
-    "slug": "pollo-campero",
-    "display_name": "Pollo Campero",
-    "industry": "alimentos_bebidas",
+    "slug": "banco-promerica",
+    "display_name": "Banco Promerica",
+    "industry": "banca",
     "hq_department": "Guatemala",
-    "published_count": 1,
-    "topics": [],
-    "updated_at": "2026-12-23T19:54:16Z"
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
   },
   {
-    "slug": "teleperformance-guatemala",
-    "display_name": "Teleperformance Guatemala",
-    "industry": "bpo_call_centers",
+    "slug": "banrural",
+    "display_name": "Banrural",
+    "industry": "banca",
     "hq_department": "Guatemala",
-    "published_count": 1,
-    "topics": [],
-    "updated_at": "2026-12-23T19:54:16Z"
+    "published_count": 8,
+    "topics": [
+      "ambiente_laboral",
+      "beneficios",
+      "capacitacion",
+      "horas_extras",
+      "salario"
+    ],
+    "updated_at": "2026-12-23T23:07:37Z"
   }
 ]

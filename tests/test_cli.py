@@ -285,8 +285,7 @@ def test_cli_run_records_review_export_and_health(tmp_root: Path) -> None:
             _base_row(
                 body=(
                     "[SINTÉTICO] En Guatemala trabajé en Banco Industrial con excelente "
-                    "ambiente laboral; el salario y las prestaciones de ley fueron buenos. "
-                    "Escribe a ana.lopez@example.com."
+                    "ambiente laboral; el salario y las prestaciones de ley fueron buenos."""
                 ),
                 source_record_id="cli-valid-1",
             ),
@@ -405,17 +404,45 @@ def test_cli_run_records_review_export_and_health(tmp_root: Path) -> None:
 
 
 def test_cli_seed_demo_writes_synthetic_csv(tmp_root: Path) -> None:
+    no_companies = _invoke(tmp_root, "seed-demo")
+    assert no_companies.exit_code == 1
+    assert "companies seed" in no_companies.output
+
+    _prepare_config(tmp_root)
+    seeded = _invoke(tmp_root, "companies", "seed")
+    assert seeded.exit_code == 0, seeded.output
+
     result = _invoke(tmp_root, "seed-demo")
     assert result.exit_code == 0, result.output
     demo_path = tmp_root / "data" / "imports" / "demo.csv"
     assert demo_path.is_file()
     with demo_path.open("r", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    assert rows
+    assert len(rows) == 12 * 8 + 6
     for row in rows:
         assert row["body"].startswith("[SINTÉTICO]")
         assert row["consent_basis"]
         assert row["provenance"]
+        assert row["record_type_hint"] == "employee_review"
+        assert row["rating_scale"] == "1-5"
+
+    custom = _invoke(
+        tmp_root,
+        "seed-demo",
+        "--companies",
+        "2",
+        "--per-company",
+        "3",
+    )
+    assert custom.exit_code == 0, custom.output
+    with demo_path.open("r", encoding="utf-8", newline="") as handle:
+        custom_rows = list(csv.DictReader(handle))
+    assert len(custom_rows) == 2 * 3 + 6
+
+    reseeded = _invoke(tmp_root, "seed-demo")
+    assert reseeded.exit_code == 0, reseeded.output
+    with demo_path.open("r", encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
 
     imported = _invoke(tmp_root, "import")
     assert imported.exit_code == 0, imported.output

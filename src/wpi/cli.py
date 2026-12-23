@@ -23,6 +23,9 @@ from wpi.db import (
     current_version,
     utc_now_iso,
 )
+from wpi.demo import DEMO_CONSENT as DEMO_CONSENT
+from wpi.demo import DEMO_PROVENANCE as DEMO_PROVENANCE
+from wpi.demo import generate_demo_rows
 from wpi.deploy import publish
 from wpi.export import export_public
 from wpi.logging import configure_logging
@@ -51,77 +54,6 @@ DEMO_CSV_HEADER = [
     "record_type_hint",
     "consent_basis",
     "provenance",
-]
-
-DEMO_CONSENT = "DATOS SINTÉTICOS DE DEMOSTRACIÓN: no corresponden a personas reales"
-DEMO_PROVENANCE = "seed-demo local sintético"
-DEMO_ROWS: list[dict[str, str]] = [
-    {
-        "body": (
-            "[SINTÉTICO] Reseña de demostración: el ambiente laboral en Guatemala fue "
-            "respetuoso, el salario llegó puntual y las prestaciones de ley se respetaron."
-        ),
-        "source_record_id": "demo-001",
-        "url": "",
-        "title": "Reseña sintética de ambiente laboral",
-        "pros": "Ambiente respetuoso, salario puntual",
-        "cons": "Ninguno",
-        "rating": "4",
-        "rating_scale": "1-5",
-        "published_at": "2025-01-15",
-        "department": "Guatemala",
-        "job_title": "Analista",
-        "employment_status": "current",
-        "recommends": "si",
-        "company_hint": "Banco Industrial",
-        "record_type_hint": "employee_review",
-        "consent_basis": DEMO_CONSENT,
-        "provenance": DEMO_PROVENANCE,
-    },
-    {
-        "body": (
-            "[SINTÉTICO] Reseña de demostración: los turnos rotativos fueron claros y "
-            "la capacitación en Guatemala fue útil, aunque las horas extras eran frecuentes."
-        ),
-        "source_record_id": "demo-002",
-        "url": "",
-        "title": "Reseña sintética sobre turnos",
-        "pros": "Capacitación útil",
-        "cons": "Horas extras frecuentes",
-        "rating": "3.5",
-        "rating_scale": "1-5",
-        "published_at": "2025-02-20",
-        "department": "Guatemala",
-        "job_title": "Agente de servicio",
-        "employment_status": "former",
-        "recommends": "no",
-        "company_hint": "Teleperformance Guatemala",
-        "record_type_hint": "former_employee_review",
-        "consent_basis": DEMO_CONSENT,
-        "provenance": DEMO_PROVENANCE,
-    },
-    {
-        "body": (
-            "[SINTÉTICO] Reseña de demostración: el equipo fue colaborativo en Guatemala, "
-            "el sueldo fue justo y los beneficios incluyeron seguro médico."
-        ),
-        "source_record_id": "demo-003",
-        "url": "",
-        "title": "Reseña sintética sobre beneficios",
-        "pros": "Equipo colaborativo, beneficios",
-        "cons": "Parqueo limitado",
-        "rating": "4.5",
-        "rating_scale": "1-5",
-        "published_at": "15 ene 2025",
-        "department": "Guatemala",
-        "job_title": "Supervisora",
-        "employment_status": "former",
-        "recommends": "si",
-        "company_hint": "Pollo Campero",
-        "record_type_hint": "employee_review",
-        "consent_basis": DEMO_CONSENT,
-        "provenance": DEMO_PROVENANCE,
-    },
 ]
 
 
@@ -1022,19 +954,72 @@ def health_cmd(ctx: click.Context) -> None:
 
 
 @main.command("seed-demo")
+@click.option(
+    "--companies",
+    "company_count",
+    type=click.IntRange(min=1),
+    default=12,
+    show_default=True,
+    help="Número máximo de empresas aprobadas a incluir.",
+)
+@click.option(
+    "--per-company",
+    "per_company",
+    type=click.IntRange(min=1),
+    default=8,
+    show_default=True,
+    help="Filas sintéticas por empresa.",
+)
 @click.pass_context
-def seed_demo(ctx: click.Context) -> None:
+def seed_demo(ctx: click.Context, company_count: int, per_company: int) -> None:
     """Write synthetic demo CSV rows to data/imports/demo.csv."""
 
     settings = _settings_from(ctx)
+    conn = _open(settings)
+    try:
+        rows = conn.execute(
+            """
+            SELECT slug, display_name, hq_department, industry
+            FROM companies
+            WHERE status = 'approved'
+            ORDER BY slug
+            LIMIT ?
+            """,
+            (company_count,),
+        ).fetchall()
+    finally:
+        conn.close()
+    if not rows:
+        raise click.ClickException(
+            "No hay empresas aprobadas en la base de datos; "
+            "ejecuta primero: uv run wpi companies seed"
+        )
+    companies: list[dict[str, str]] = [
+        {
+            "slug": str(row["slug"]),
+            "display_name": str(row["display_name"]),
+            "hq_department": str(row["hq_department"] or "Guatemala"),
+            "industry": str(row["industry"] or "otros"),
+        }
+        for row in rows
+    ]
+    demo_rows = generate_demo_rows(companies, per_company=per_company)
     target = settings.data_dir / "imports" / "demo.csv"
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=DEMO_CSV_HEADER)
         writer.writeheader()
-        for row in DEMO_ROWS:
+        for row in demo_rows:
             writer.writerow({column: row.get(column, "") for column in DEMO_CSV_HEADER})
     if _json_output(ctx):
-        click.echo(json.dumps({"demo_csv": str(target)}, ensure_ascii=False, indent=2))
+        payload = {
+            "demo_csv": str(target),
+            "companies": len(companies),
+            "rows": len(demo_rows),
+        }
+        click.echo(json.dumps(payload, ensure_ascii=False, indent=2))
     else:
-        click.echo(f"CSV sintético de demostración escrito en: {target}")
+        click.echo(
+            f"CSV sintético de demostración escrito en: {target} "
+            f"({len(demo_rows)} filas, {len(companies)} empresas)"
+        )

@@ -1,8 +1,10 @@
 {
   "counts": {
     "alimentos_bebidas": 1,
-    "banca": 1,
-    "bpo_call_centers": 1
+    "banca": 7,
+    "bpo_call_centers": 2,
+    "retail": 1,
+    "seguros": 1
   },
   "industries": [
     {
@@ -10,23 +12,46 @@
       "name": "alimentos_bebidas",
       "count": 1,
       "companies": [
-        "pollo-campero"
+        "alimentos-diana"
       ]
     },
     {
       "slug": "banca",
       "name": "banca",
-      "count": 1,
+      "count": 7,
       "companies": [
-        "banco-industrial"
+        "bac-credomatic-guatemala",
+        "banco-agromercantil",
+        "banco-gt-continental",
+        "banco-industrial",
+        "banco-promerica",
+        "banrural",
+        "bantrab"
       ]
     },
     {
       "slug": "bpo_call_centers",
       "name": "bpo_call_centers",
+      "count": 2,
+      "companies": [
+        "alorica-guatemala",
+        "atento-guatemala"
+      ]
+    },
+    {
+      "slug": "retail",
+      "name": "retail",
       "count": 1,
       "companies": [
-        "teleperformance-guatemala"
+        "almacenes-la-torre"
+      ]
+    },
+    {
+      "slug": "seguros",
+      "name": "seguros",
+      "count": 1,
+      "companies": [
+        "aseguradora-general"
       ]
     }
   ]

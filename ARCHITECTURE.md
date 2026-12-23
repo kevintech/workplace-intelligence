@@ -80,8 +80,10 @@ text):
    evidence), store `record_topics` rows and `topics_json`, set status `classified`.
 5. **`dedupe`** — find near duplicates within the same company and record type via SimHash Hamming
    ≤ 3 (and RapidFuzz `token_set_ratio` ≥ 92 on bodies under 500 chars); mark duplicates `rejected`.
-6. **`validate`** — scrub PII from body/title/pros/cons in place; detect sensitive allegations first
-   → `quarantined` + `moderation_queue` row (highest priority). Otherwise approve if eligible:
+6. **`validate`** — evaluate eligibility on the original text first (so PII and sensitive
+   allegations are detected), then scrub PII from body/title/pros/cons in place for private
+   storage. Sensitive allegations → `quarantined` + `moderation_queue` row (highest priority).
+   Records with PII findings are withheld (`validated`, not eligible). Otherwise approve if eligible:
    company assigned, record type not in `{customer_complaint, job_ad, unclear, news_article}`,
    Guatemala evidence present, body ≥ 40 chars, curated rows have consent basis, source policy
    approved, `auto_approve_eligible=1`. Eligible → `approved` + `publication_eligible=1` +

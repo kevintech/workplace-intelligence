@@ -63,8 +63,10 @@ Other rules implemented in code:
 
 ## PII handling
 
-`validate.apply_validation()` scrubs body/title/pros/cons in place before eligibility evaluation.
-`nlp/pii.py` detects and replaces:
+`validate.apply_validation()` evaluates eligibility **before** scrubbing (so PII is detected), then
+scrubs body/title/pros/cons in place for private storage. A record that contained PII is **never
+auto-published**: it ends as `validated` with `publication_eligible=0`, so scrub placeholders can
+never reach exported excerpts. `nlp/pii.py` detects and replaces:
 
 - emails → `[EMAIL]`
 - phone numbers (Guatemala `+502`/local formats and `NNNN-NNNN` local patterns) → `[TELÉFONO]`
@@ -74,8 +76,8 @@ Other rules implemented in code:
 - capitalized names after introductions such as "me llamo", "soy", "mi nombre es", "hablé con",
   "mi jefe/gerente/supervisor" → `[NOMBRE]`
 
-The scrubber returns findings so validation can record that scrubbing occurred; placeholders remain
-in the private database text. Curated rows are expected to avoid unnecessary personal data in the
+The scrubber returns findings so validation can record that scrubbing occurred and withhold the
+record; placeholders remain only in the private database text. Curated rows are expected to avoid unnecessary personal data in the
 first place, and sensitive allegations are quarantined as described below.
 
 ## Labels (Spanish site copy)

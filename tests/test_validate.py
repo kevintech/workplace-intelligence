@@ -222,7 +222,7 @@ def test_short_body_is_not_eligible(seeded_conn: sqlite3.Connection) -> None:
     assert row["publication_eligible"] == 0
 
 
-def test_pii_is_scrubbed_before_approval(seeded_conn: sqlite3.Connection) -> None:
+def test_pii_is_scrubbed_and_record_withheld(seeded_conn: sqlite3.Connection) -> None:
     company_row = seeded_conn.execute("SELECT id FROM companies WHERE slug = 'acme'").fetchone()
     assert company_row is not None
     company_id = int(company_row["id"])
@@ -238,13 +238,17 @@ def test_pii_is_scrubbed_before_approval(seeded_conn: sqlite3.Connection) -> Non
     )
     stats = apply_validation(seeded_conn)
     assert stats["scrubbed"] == 1
-    assert stats["approved"] == 1
+    # Records containing PII are scrubbed for private storage but never auto-published:
+    # placeholder text ("[EMAIL]") must not reach published excerpts.
+    assert stats["approved"] == 0
+    assert stats["validated"] == 1
     row = seeded_conn.execute(
-        "SELECT processing_status, body, title FROM records WHERE id = ?",
+        "SELECT processing_status, publication_eligible, body, title FROM records WHERE id = ?",
         (record_id,),
     ).fetchone()
     assert row is not None
-    assert row["processing_status"] == "approved"
+    assert row["processing_status"] == "validated"
+    assert row["publication_eligible"] == 0
     assert "juan.perez@example.com" not in str(row["body"])
     assert "[EMAIL]" in str(row["body"])
     assert "juan.perez@example.com" not in str(row["title"])
