@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "banco-industrial",
+    "display_name": "Banco Industrial",
+    "industry": "banca",
+    "hq_department": "Guatemala",
+    "published_count": 1,
+    "topics": [],
+    "updated_at": "2026-12-23T19:54:16Z"
+  },
+  {
+    "slug": "pollo-campero",
+    "display_name": "Pollo Campero",
+    "industry": "alimentos_bebidas",
+    "hq_department": "Guatemala",
+    "published_count": 1,
+    "topics": [],
+    "updated_at": "2026-12-23T19:54:16Z"
+  },
+  {
+    "slug": "teleperformance-guatemala",
+    "display_name": "Teleperformance Guatemala",
+    "industry": "bpo_call_centers",
+    "hq_department": "Guatemala",
+    "published_count": 1,
+    "topics": [],
+    "updated_at": "2026-12-23T19:54:16Z"
+  }
+]

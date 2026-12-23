@@ -1,0 +1,38 @@
+{
+  "slug": "banco-industrial",
+  "display_name": "Banco Industrial",
+  "legal_name": "Banco Industrial, S.A.",
+  "aliases": [
+    "Banco Industrial",
+    "BI"
+  ],
+  "industry": "banca",
+  "hq_department": "Guatemala",
+  "updated_at": "2026-12-23T19:54:16Z",
+  "record_count": 1,
+  "published_count": 1,
+  "source_breakdown": [
+    {
+      "source_key": "curated",
+      "count": 1
+    }
+  ],
+  "topics": [],
+  "themes": {
+    "positive": [],
+    "negative": []
+  },
+  "excerpts": [
+    {
+      "text": "[SINTÉTICO] Reseña de demostración: el ambiente laboral en Guatemala fue respetuoso, el salario llegó puntual y las prestaciones de ley se respetaron.",
+      "word_count": 22,
+      "source_key": "curated",
+      "url": null,
+      "published_at": "2025-01-15",
+      "record_type": "employee_review"
+    }
+  ],
+  "ratings": {},
+  "methodology_version": "topics-v1",
+  "policy_version": "policy-v1"
+}
