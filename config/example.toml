@@ -1,0 +1,41 @@
+# Configuración de ejemplo para workplace-intelligence.
+# Copia este archivo a `config/config.toml` para personalizar el proyecto.
+# Las rutas relativas se resuelven desde la raíz del repositorio.
+# Los valores mostrados aquí son los valores por defecto.
+
+# Ruta de la base de datos SQLite (relativa a la raíz, salvo que sea absoluta).
+# La variable de entorno WPI_DB_PATH tiene prioridad sobre este valor.
+db_path = "data/wpi.sqlite3"
+
+# Directorio de datos privados (importaciones curadas, caché local, etc.).
+data_dir = "data"
+
+# Directorio de respaldos de la base de datos.
+backups_dir = "backups"
+
+# Directorio de exportación pública de solo lectura para el sitio Astro.
+exports_dir = "site/src/content/generated"
+
+# User-Agent identificable y cortés para cualquier solicitud HTTP del proyecto.
+user_agent = "workplace-intelligence-gt/0.1 (+https://github.com/kevintech/workplace-intelligence; polite crawler)"
+
+# Zona horaria de referencia para el contenido guatemalteco.
+timezone = "America/Guatemala"
+
+# Versión del algoritmo de clasificación de temas y del esquema de políticas.
+algorithm_version = "topics-v1"
+policy_version = "policy-v1"
+
+# Umbrales mínimos para publicar métricas agregadas (nunca se fabrican datos).
+[thresholds]
+min_n_rating = 5
+min_n_topic = 3
+min_n_ranking = 10
+max_excerpt_words = 25
+
+# Proveedor opcional de LLM (desactivado por defecto).
+# Valores: "null" (sin LLM) u "opencode" (CLI local de OpenCode).
+[llm]
+provider = "null"
+model = "opencode/deepseek-v4.1-flash-free"
+timeout_s = 120

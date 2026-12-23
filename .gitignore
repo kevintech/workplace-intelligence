@@ -1,0 +1,17 @@
+data/
+backups/
+.venv/
+dist/
+site/dist/
+site/node_modules/
+site/.astro/
+.env
+wpi.env
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+releases/
+*.sqlite3*
+*.log
+.uv-cache/
