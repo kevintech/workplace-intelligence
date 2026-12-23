@@ -1,0 +1,84 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": null,
+    "before": null,
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "id": "abc123",
+          "title": "Ambiente laboral en Banco Industrial",
+          "selftext": "Trabajé dos años en Banco Industrial Guatemala y el ambiente laboral fue bueno, aunque los horarios eran largos.",
+          "permalink": "/r/guatemala/comments/abc123/ambiente_laboral_banco_industrial/",
+          "created_utc": 1767225600.0,
+          "author_flair_text": "Guatemala",
+          "score": 42,
+          "num_comments": 8,
+          "subreddit": "guatemala",
+          "stickied": false
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "def456",
+          "title": "¿Cómo es trabajar en Tigo Guatemala?",
+          "selftext": "",
+          "permalink": "https://www.reddit.com/r/guatemala/comments/def456/como_es_trabajar_tigo/",
+          "created_utc": 1767312000.0,
+          "author_flair_text": null,
+          "score": 12,
+          "num_comments": 3,
+          "subreddit": "guatemala",
+          "stickied": false
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "sticky1",
+          "title": "Reglas del subreddit",
+          "selftext": "Lee las reglas antes de publicar en r/guatemala.",
+          "permalink": "/r/guatemala/comments/sticky1/reglas_del_subreddit/",
+          "created_utc": 1767139200.0,
+          "author_flair_text": null,
+          "score": 100,
+          "num_comments": 50,
+          "subreddit": "guatemala",
+          "stickied": true
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "removed1",
+          "title": "Comentario eliminado",
+          "selftext": "[removed]",
+          "permalink": "/r/guatemala/comments/removed1/comentario_eliminado/",
+          "created_utc": 1767052800.0,
+          "author_flair_text": null,
+          "score": 1,
+          "num_comments": 0,
+          "subreddit": "guatemala",
+          "stickied": false
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "id": "partial1",
+          "title": "Post con texto parcialmente borrado",
+          "selftext": "[deleted] Esta empresa paga a tiempo y respeta las prestaciones.",
+          "permalink": "/r/guatemala/comments/partial1/post_borrado/",
+          "created_utc": 1767398400.0,
+          "author_flair_text": null,
+          "score": 5,
+          "num_comments": 2,
+          "subreddit": "guatemala",
+          "stickied": false
+        }
+      }
+    ]
+  }
+}
