@@ -1,0 +1,26 @@
+[
+  {
+    "body": "[SINTÉTICO] El pago quincenal llegó a tiempo y el ambiente de trabajo fue agradable durante mi estancia.",
+    "source_record_id": "sample-json-001",
+    "url": "https://example.test/json/1",
+    "title": "Opinión sobre pagos",
+    "pros": "Pago puntual",
+    "cons": "Parqueo limitado",
+    "rating": 4,
+    "rating_scale": "1-5",
+    "published_at": "2025-02-10",
+    "department": "Guatemala",
+    "job_title": "Contadora",
+    "employment_status": "former",
+    "recommends": true,
+    "company_hint": "Banco Industrial",
+    "record_type_hint": "former_employee_review",
+    "consent_basis": "consentimiento escrito otorgado por la persona autora",
+    "provenance": "archivo json autorizado 2025-02"
+  },
+  {
+    "body": "[SINTÉTICO] Registro mínimo importado desde JSON con solo los campos obligatorios.",
+    "consent_basis": "consentimiento escrito",
+    "provenance": "correo autorizado"
+  }
+]

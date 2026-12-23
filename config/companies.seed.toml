@@ -1,0 +1,328 @@
+# Seed registry of Guatemala employers (curated by the project owner).
+# Loaded with `wpi companies seed`. Idempotent: existing slugs are updated, not duplicated.
+# Industry slugs: banca, telecomunicaciones, bpo_call_centers, retail, manufactura, logistica,
+# tecnologia, alimentos_bebidas, seguros, energia, construccion, salud, educacion, otros.
+
+[[companies]]
+slug = "banco-industrial"
+display_name = "Banco Industrial"
+legal_name = "Banco Industrial, S.A."
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["Banco Industrial, S.A.", "BI", "Banco Industrial Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "banco-gt-continental"
+display_name = "Banco G&T Continental"
+legal_name = "Banco G&T Continental, S.A."
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["G&T Continental", "Banco G&T", "Bancon"]
+status = "approved"
+
+[[companies]]
+slug = "banco-agromercantil"
+display_name = "Banco Agromercantil de Guatemala"
+legal_name = "Banco Agromercantil de Guatemala, S.A."
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["BAM", "Agromercantil", "Banco Agromercantil"]
+status = "approved"
+
+[[companies]]
+slug = "bac-credomatic-guatemala"
+display_name = "BAC Credomatic Guatemala"
+legal_name = "BAC International Bank Guatemala"
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["BAC", "BAC Credomatic", "Credomatic"]
+status = "approved"
+
+[[companies]]
+slug = "banrural"
+display_name = "Banrural"
+legal_name = "Banco de Desarrollo Rural, S.A."
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["Banco de Desarrollo Rural", "Banco Rural"]
+status = "approved"
+
+[[companies]]
+slug = "banco-promerica"
+display_name = "Banco Promerica"
+legal_name = "Banco Promerica, S.A."
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["Promerica"]
+status = "approved"
+
+[[companies]]
+slug = "bantrab"
+display_name = "Banco de los Trabajadores"
+legal_name = "Banco de los Trabajadores"
+industry = "banca"
+hq_department = "Guatemala"
+aliases = ["Bantrab", "Banco de los Trabajadores"]
+status = "approved"
+
+[[companies]]
+slug = "teleperformance-guatemala"
+display_name = "Teleperformance Guatemala"
+legal_name = "Teleperformance Guatemala, S.A."
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["Teleperformance", "TP Guatemala", "TP"]
+status = "approved"
+
+[[companies]]
+slug = "concentrix-guatemala"
+display_name = "Concentrix Guatemala"
+legal_name = "Concentrix Guatemala, S.A."
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["Concentrix", "Webhelp", "Sitel Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "intouchcx-guatemala"
+display_name = "IntouchCX Guatemala"
+legal_name = "IntouchCX Guatemala"
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["IntouchCX", "Intouch Cx", "24-7 Intouch"]
+status = "approved"
+
+[[companies]]
+slug = "alorica-guatemala"
+display_name = "Alorica Guatemala"
+legal_name = "Alorica Guatemala, S.A."
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["Alorica"]
+status = "approved"
+
+[[companies]]
+slug = "foundever-guatemala"
+display_name = "Foundever Guatemala"
+legal_name = "Foundever Guatemala"
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["Foundever", "Sitel", "Sykes Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "telus-international-guatemala"
+display_name = "TELUS International Guatemala"
+legal_name = "TELUS International Guatemala, S.A."
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["TELUS International", "Telus Guatemala", "TELUS Digital"]
+status = "approved"
+
+[[companies]]
+slug = "ibex-guatemala"
+display_name = "ibex Guatemala"
+legal_name = "IBEX Global Guatemala"
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["ibex", "IBEX", "ibex Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "atento-guatemala"
+display_name = "Atento Guatemala"
+legal_name = "Atento Guatemala, S.A."
+industry = "bpo_call_centers"
+hq_department = "Guatemala"
+aliases = ["Atento"]
+status = "approved"
+
+[[companies]]
+slug = "tigo-guatemala"
+display_name = "Tigo Guatemala"
+legal_name = "Comunicaciones Celulares, S.A."
+industry = "telecomunicaciones"
+hq_department = "Guatemala"
+aliases = ["Tigo", "Millicom Guatemala", "Comcel"]
+status = "approved"
+
+[[companies]]
+slug = "claro-guatemala"
+display_name = "Claro Guatemala"
+legal_name = "Servicios de Comunicación Personal, S.A."
+industry = "telecomunicaciones"
+hq_department = "Guatemala"
+aliases = ["Claro", "América Móvil Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "walmart-guatemala"
+display_name = "Walmart Guatemala"
+legal_name = "Walmart Centroamérica"
+industry = "retail"
+hq_department = "Guatemala"
+aliases = ["Walmart", "Despensa Familiar", "Paiz", "Maxi Despensa"]
+status = "approved"
+
+[[companies]]
+slug = "almacenes-la-torre"
+display_name = "Almacenes La Torre"
+legal_name = "Almacenes La Torre, S.A."
+industry = "retail"
+hq_department = "Guatemala"
+aliases = ["La Torre", "Almacenes La Torre"]
+status = "approved"
+
+[[companies]]
+slug = "cemaco"
+display_name = "CEMACO"
+legal_name = "CEMACO, S.A."
+industry = "retail"
+hq_department = "Guatemala"
+aliases = ["Cemaco", "Cemaco Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "pricesmart-guatemala"
+display_name = "PriceSmart Guatemala"
+legal_name = "PriceSmart Guatemala, S.A."
+industry = "retail"
+hq_department = "Guatemala"
+aliases = ["PriceSmart", "Price Smart"]
+status = "approved"
+
+[[companies]]
+slug = "cerveceria-centro-americana"
+display_name = "Cervecería Centro Americana"
+legal_name = "Cervecería Centro Americana, S.A."
+industry = "alimentos_bebidas"
+hq_department = "Guatemala"
+aliases = ["Cervecería Centroamericana", "CCA", "Cervecería Centro Americana"]
+status = "approved"
+
+[[companies]]
+slug = "pollo-campero"
+display_name = "Pollo Campero"
+legal_name = "Ave Pollo, S.A."
+industry = "alimentos_bebidas"
+hq_department = "Guatemala"
+aliases = ["Campero", "Pollo Campero Guatemala", "Corporación Multi Inversiones"]
+status = "approved"
+
+[[companies]]
+slug = "alimentos-diana"
+display_name = "Alimentos Diana"
+legal_name = "Alimentos Diana, S.A."
+industry = "alimentos_bebidas"
+hq_department = "Guatemala"
+aliases = ["Diana", "Productos Diana"]
+status = "approved"
+
+[[companies]]
+slug = "nestle-guatemala"
+display_name = "Nestlé Guatemala"
+legal_name = "Nestlé Guatemala, S.A."
+industry = "alimentos_bebidas"
+hq_department = "Guatemala"
+aliases = ["Nestlé", "Nestle Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "cargo-expreso"
+display_name = "Cargo Expreso"
+legal_name = "Cargo Expreso, S.A."
+industry = "logistica"
+hq_department = "Guatemala"
+aliases = ["Cargo Expreso Guatemala", "CE"]
+status = "approved"
+
+[[companies]]
+slug = "guatex"
+display_name = "Guatex"
+legal_name = "Servicio Express Nacional, S.A."
+industry = "logistica"
+hq_department = "Guatemala"
+aliases = ["Guatex Guatemala", "Guatex"]
+status = "approved"
+
+[[companies]]
+slug = "dhl-guatemala"
+display_name = "DHL Guatemala"
+legal_name = "DHL Express Guatemala"
+industry = "logistica"
+hq_department = "Guatemala"
+aliases = ["DHL", "DHL Express"]
+status = "approved"
+
+[[companies]]
+slug = "cementos-progreso"
+display_name = "Cementos Progreso"
+legal_name = "Cementos Progreso, S.A."
+industry = "manufactura"
+hq_department = "Guatemala"
+aliases = ["Cementos Progreso", "Progreso"]
+status = "approved"
+
+[[companies]]
+slug = "grupo-solid"
+display_name = "Grupo Solid"
+legal_name = "Grupo Solid, S.A."
+industry = "manufactura"
+hq_department = "Guatemala"
+aliases = ["Solid", "Grupo Solid"]
+status = "approved"
+
+[[companies]]
+slug = "navegia"
+display_name = "Navegia"
+legal_name = "Navegia, S.A."
+industry = "tecnologia"
+hq_department = "Guatemala"
+aliases = ["Navegia Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "grupo-cerca"
+display_name = "Grupo Cerca"
+legal_name = "Grupo Cerca"
+industry = "tecnologia"
+hq_department = "Guatemala"
+aliases = ["Cerca", "Grupo Cerca Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "seguros-gt"
+display_name = "Seguros G&T"
+legal_name = "Seguros G&T, S.A."
+industry = "seguros"
+hq_department = "Guatemala"
+aliases = ["Seguros G&T", "Seguros GT"]
+status = "approved"
+
+[[companies]]
+slug = "aseguradora-general"
+display_name = "Aseguradora General"
+legal_name = "Aseguradora General, S.A."
+industry = "seguros"
+hq_department = "Guatemala"
+aliases = ["Aseguradora General Guatemala"]
+status = "approved"
+
+[[companies]]
+slug = "energuate"
+display_name = "Energuate"
+legal_name = "Distribución Eléctrica de Guatemala"
+industry = "energia"
+hq_department = "Guatemala"
+aliases = ["Energuate", "DEOCSA", "DEORSA"]
+status = "approved"
+
+[[companies]]
+slug = "hospital-herrera-llerandi"
+display_name = "Hospital Herrera Llerandi"
+legal_name = "Hospital Herrera Llerandi"
+industry = "salud"
+hq_department = "Guatemala"
+aliases = ["Herrera Llerandi", "Hospital Herrera Llerandi"]
+status = "approved"

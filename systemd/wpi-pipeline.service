@@ -1,0 +1,21 @@
+[Unit]
+Description=Workplace Intelligence GT pipeline (local-first)
+Documentation=file://%h/Work/workplace-intelligence/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Work/workplace-intelligence
+EnvironmentFile=-%h/.config/wpi/wpi.env
+# flock -n prevents overlapping runs (exit 1 if already locked)
+ExecStart=/usr/bin/flock -n /tmp/wpi-pipeline.lock %h/Work/workplace-intelligence/.venv/bin/wpi --json run
+# Resource limits: the machine is memory-tight while the desktop is running
+MemoryMax=700M
+CPUQuota=150%
+Nice=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,179 @@
+# Spanish (Guatemala) topic lexicon for the MVP classifier.
+# Matching is accent- and case-insensitive, word-boundary based, multi-word terms first.
+# `sensitive: true` topics feed the sensitive-allegation detector (quarantine for review).
+
+salario:
+  sensitive: false
+  terms:
+    - salario
+    - sueldo
+    - salario base
+    - pago quincenal
+    - planilla
+    - nomina
+
+bonificaciones:
+  sensitive: false
+  terms:
+    - bonificacion
+    - bonificaciones
+    - incentivo
+    - incentivos
+    - bono
+    - bonos
+
+comisiones:
+  sensitive: false
+  terms:
+    - comision
+    - comisiones
+    - comisionista
+    - comision por venta
+
+bono_14:
+  sensitive: false
+  terms:
+    - bono 14
+    - bono catorce
+
+aguinaldo:
+  sensitive: false
+  terms:
+    - aguinaldo
+
+igss:
+  sensitive: false
+  terms:
+    - igss
+    - seguro social
+
+prestaciones:
+  sensitive: false
+  terms:
+    - prestaciones
+    - prestaciones laborales
+    - prestaciones de ley
+
+liquidacion:
+  sensitive: false
+  terms:
+    - liquidacion
+    - finiquito
+    - indemnizacion
+
+horas_extras:
+  sensitive: false
+  terms:
+    - horas extras
+    - hora extra
+    - tiempo extra
+    - horas extra
+
+horarios:
+  sensitive: false
+  terms:
+    - horario
+    - jornada
+    - horario de trabajo
+    - doble jornada
+
+turnos:
+  sensitive: false
+  terms:
+    - turno
+    - turnos
+    - turno rotativo
+    - turno nocturno
+
+ambiente_laboral:
+  sensitive: false
+  terms:
+    - ambiente laboral
+    - clima laboral
+    - ambiente de trabajo
+    - buen ambiente
+    - mal ambiente
+
+jefaturas:
+  sensitive: false
+  terms:
+    - jefatura
+    - jefe
+    - jefa
+    - gerente
+    - gerencia
+    - direccion
+
+supervisores:
+  sensitive: false
+  terms:
+    - supervisor
+    - supervisora
+    - supervision
+
+ascensos:
+  sensitive: false
+  terms:
+    - ascenso
+    - ascensos
+    - oportunidad de crecimiento
+    - oportunidades de carrera
+    - crecimiento profesional
+
+capacitacion:
+  sensitive: false
+  terms:
+    - capacitacion
+    - capacitaciones
+    - entrenamiento
+    - training
+
+despidos:
+  sensitive: false
+  terms:
+    - despido
+    - despidos
+    - despidieron
+    - renuncia
+    - rotacion
+
+contratacion:
+  sensitive: false
+  terms:
+    - contratacion
+    - contrataron
+    - proceso de seleccion
+    - entrevista
+    - pruebas psicometricas
+
+trabajo_remoto:
+  sensitive: false
+  terms:
+    - trabajo remoto
+    - remoto
+    - teletrabajo
+    - home office
+    - hibrido
+    - modalidad hibrida
+
+acoso_laboral:
+  sensitive: true
+  terms:
+    - acoso laboral
+    - acoso sexual
+    - hostigamiento
+    - discriminacion
+    - maltrato
+    - focos rojos
+
+beneficios:
+  sensitive: false
+  terms:
+    - beneficios
+    - seguro medico
+    - seguro de vida
+    - vales
+    - comedor
+    - transporte
+    - gym
+    - parqueo
